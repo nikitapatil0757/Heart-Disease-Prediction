@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Patient Form{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-danger mb-4">🩺 Enter Patient Details</h2>
+
+    <!-- 🔐 Show login info if available -->
+    {% if session['username'] %}
+    <p class="text-right text-muted">Logged in as: <strong>{{ session['username'] }}</strong></p>
+    {% endif %}
+
+    <!-- 🔴 Server-side error display (from Flask) -->
+    {% if error %}
+    <div class="alert alert-danger text-center">{{ error }}</div>
+    {% endif %}
+
+    <!-- 🧾 Patient Form -->
+    <form method="POST" action="{{ url_for('patient') }}" class="mx-auto shadow-lg p-4 rounded"
+          style="max-width: 550px; background: #fff;">
+        
+        <!-- Name -->
+        <div class="form-group mb-3">
+            <label><strong>Full Name</strong></label>
+            <input type="text" name="name" id="name" class="form-control" required 
+                   placeholder="Enter full name" oninput="validateName(this)">
+            <small id="nameError" class="text-danger"></small>
+        </div>
+
+        <!-- Age -->
+        <div class="form-group mb-3">
+            <label><strong>Age</strong></label>
+            <input type="number" name="age" class="form-control" required min="1" max="120" placeholder="Enter age">
+        </div>
+
+        <!-- Gender -->
+        <div class="form-group mb-3">
+            <label><strong>Gender</strong></label>
+            <select name="gender" class="form-control" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <!-- Cholesterol -->
+        <div class="form-group mb-3">
+            <label><strong>Cholesterol (mg/dl)</strong></label>
+            <input type="number" name="chol" step="0.1" class="form-control" required placeholder="e.g., 200">
+        </div>
+
+        <!-- Max Heart Rate -->
+        <div class="form-group mb-4">
+            <label><strong>Max Heart Rate Achieved</strong></label>
+            <input type="number" name="thalch" step="0.1" class="form-control" required placeholder="e.g., 150">
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-danger btn-block py-2 fw-bold">
+            🔍 Predict
+        </button>
+    </form>
+
+    <!-- 🧠 Prediction Result Display -->
+    {% if result %}
+    <div class="mt-5 text-center">
+        <div class="card mx-auto shadow-lg border-0" style="max-width: 450px; border-radius: 20px; animation: fadeIn 1s;">
+            <div class="card-body 
+                        {% if result == 'High Risk' %}bg-danger text-white
+                        {% elif result == 'Moderate Risk' %}bg-warning
+                        {% else %}bg-success text-white{% endif %}" 
+                 style="border-radius: 20px;">
+                <h4 class="card-title mb-3">🧠 Prediction Result</h4>
+                <h2 class="fw-bold">{{ result }}</h2>
+                <p class="mt-3 mb-0">Confidence Level: <strong>{{ probability }}%</strong></p>
+                <p class="mt-2">🩸 Cholesterol: <strong>{{ chol }}</strong> | ❤️ Max HR: <strong>{{ thalch }}</strong></p>
+            </div>
+        </div>
+
+        <!-- Save & Download PDF buttons -->
+        <div class="mt-4">
+            <form method="POST" action="{{ url_for('save_record') }}">
+                <input type="hidden" name="name" value="{{ name }}">
+                <input type="hidden" name="age" value="{{ age }}">
+                <input type="hidden" name="gender" value="{{ gender }}">
+                <input type="hidden" name="chol" value="{{ chol }}">
+                <input type="hidden" name="thalch" value="{{ thalch }}">
+                <input type="hidden" name="result" value="{{ result }}">
+                <input type="hidden" name="probability" value="{{ probability }}">
+                <button class="btn btn-success mr-2"><i class="fa fa-save"></i> Save Record</button>
+                <a href="{{ url_for('download_report', name=name) }}" class="btn btn-primary">
+                    <i class="fa fa-file-pdf"></i> Download PDF
+                </a>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+    {% endif %}
+</div>
+
+<!-- 💡 JavaScript Validation -->
+<script>
+function validateName(input) {
+    const nameError = document.getElementById("nameError");
+    const regex = /^[A-Za-z\s]+$/; // only letters and spaces allowed
+    if (!regex.test(input.value)) {
+        nameError.textContent = "❌ Name cannot contain digits or symbols.";
+        input.setCustomValidity("Invalid name");
+    } else {
+        nameError.textContent = "";
+        input.setCustomValidity("");
+    }
+}
+</script>
+{% endblock %}

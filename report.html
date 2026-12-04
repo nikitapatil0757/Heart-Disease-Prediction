@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Report{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Prediction Reports</h2>
+
+    {% if reports %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover text-center">
+          <thead class="thead-dark">
+              <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Gender</th>
+                  <th>Cholesterol</th>
+                  <th>Max Heart Rate</th>
+                  <th>Prediction</th>
+                  <th>Confidence (%)</th>
+                  <th>Download</th>
+              </tr>
+          </thead>
+          <tbody>
+              {% for r in reports %}
+              <tr class="{% if r.result == 'Abnormal' %}table-danger{% else %}table-success{% endif %}">
+                  <td>{{ loop.index }}</td>
+                  <td>{{ r.name }}</td>
+                  <td>{{ r.age }}</td>
+                  <td>{{ r.gender }}</td>
+                  <td>{{ r.chol }}</td>
+                  <td>{{ r.thalach }}</td>
+                  <td><strong>{{ r.result }}</strong></td>
+                  <td>{{ r.probability }}</td>
+                  <td>
+                      <a href="{{ url_for('report_pdf', report_id=r.id) }}" class="btn btn-sm btn-outline-primary">
+                          <i class="fa fa-download"></i> PDF
+                      </a>
+                  </td>
+              </tr>
+              {% endfor %}
+          </tbody>
+      </table>
+    </div>
+    {% else %}
+      <div class="alert alert-info text-center">No reports yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

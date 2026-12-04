@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}  About{% endblock %}
+
+{% block content %}
+
+<head>
+  <meta charset="UTF-8">
+  <title>About Heart Disease</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+      color: #2c3e50;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+
+    /* Section Styling */
+    section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card i {
+      font-size: 2em;
+      color: #e74c3c;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    h2 {
+      color: #e74c3c;
+      margin-bottom: 15px;
+      font-size: 1.6em;
+    }
+
+    p {
+      line-height: 1.7;
+      font-size: 1.05em;
+      color: #34495e;
+    }
+
+    ul {
+      margin: 15px 0 0 20px;
+      line-height: 1.8;
+    }
+    ul li {
+      font-size: 1.05em;
+      color: #2c3e50;
+    }
+
+    /* Image Styling */
+    .image-section {
+      text-align: center;
+      margin: 40px 0;
+    }
+    .image-section img {
+      max-width: 40%;
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><i class="fa-solid fa-heart-pulse"></i> About Heart Disease</h1>
+    <p>Understanding risks, causes, and how technology helps in prevention</p>
+  </header>
+
+  <!-- Image Banner -->
+    <section>
+    <div class="card">
+      <i class="fa-solid fa-heart-circle-check"></i>
+      <div>
+        <h2>What is Heart Disease?</h2>
+        <p>
+          Heart disease refers to a range of conditions that affect your heart. 
+          These include coronary artery disease, heart rhythm problems (arrhythmias), 
+          and congenital heart defects. In simple terms: when your heart isn’t healthy, 
+          the whole body is at risk.
+        </p>
+      </div>
+    </div>
+   
+    <div class="card">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <div>
+        <h2>Why is it Important?</h2>
+        <p>
+          Globally, heart disease is the leading cause of death. 
+          Risk factors such as unhealthy diet, lack of exercise, smoking, 
+          and family history increase chances.  
+          Early detection through smart systems like this project can 
+          help reduce risks and save lives.
+        </p>
+      </div>
+    </div>
+    <section>
+    <div class="card">
+      <i class="fa-solid fa-notes-medical"></i>
+      <div>
+        <h2>Common Risk Factors</h2>
+        <ul>
+          <li>High blood pressure</li>
+          <li>High cholesterol levels</li>
+          <li>Obesity and lack of physical activity</li>
+          <li>Diabetes</li>
+          <li>Smoking and excessive alcohol consumption</li>
+          <li>Stress (yes, even coding stress counts!)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-user-doctor"></i>
+      <div>
+        <h2>Our Project’s Role</h2>
+        <p>
+          This project leverages Artificial Intelligence and Machine Learning 
+          to predict the likelihood of heart disease in patients based on medical data.  
+          The goal is to act as a digital assistant for doctors, supporting 
+          faster and more accurate diagnosis.  
+        </p>
+      </div>
+    </div>
+  </section>
+</body>
+{%endblock%}
